@@ -42,16 +42,16 @@ export function select(ctx,selected,mode,t,sound) {
     ctx.save();if(chosen){ctx.shadowColor=c.color;ctx.shadowBlur=22;}polygon(ctx,[[x,y],[x+546,y],[x+564,y+18],[x+564,y+373],[x+18,y+373],[x,y+355]],'#142335',chosen?c.color:'#8d796a',chosen?3:1);ctx.restore();
     const wash=ctx.createLinearGradient(x,y,x+560,y+380);wash.addColorStop(0,id==='bramm'?'#a3503b88':'#296f7588');wash.addColorStop(1,'#18213322');ctx.fillStyle=wash;ctx.fillRect(x+3,y+3,558,367);
     // A dedicated art window keeps long weapons away from the move typography.
-    ctx.save();ctx.beginPath();ctx.rect(x+3,y+29,239,340);ctx.clip();
+    ctx.save();ctx.beginPath();ctx.rect(x+3,y+20,239,349);ctx.clip();
     for(let j=0;j<5;j++)line(ctx,[[x+10+j*53,y+370],[x+117+j*53,y+3]],c.color+'13',13);
     const glow=ctx.createRadialGradient(x+120,y+180,5,x+120,y+180,165);glow.addColorStop(0,c.color+'36');glow.addColorStop(1,c.color+'00');ctx.fillStyle=glow;ctx.fillRect(x,y,242,373);
-    const f=createFighter(id,x+119,1);f.y=520;f.portrait=true;drawFighter(ctx,f,t,id==='bramm'?.96:1.06);ctx.restore();
+    const f=createFighter(id,x+119,1);f.y=526;f.portrait=true;drawFighter(ctx,f,t,id==='bramm'?1.02:1.13);ctx.restore();
     line(ctx,[[x+242,y+34],[x+242,y+349]],'#d3ae7c48',1);
     text(ctx,chosen?'◆  P1 SELECTED':'P2  /  OPPONENT',x+18,y+24,12,chosen?c.color:'#cdbba8');
     text(ctx,c.name,x+260,y+49,35,c.color,'left','Georgia');tracked(ctx,c.title,x+261,y+72,10,'#e8d3bd',1);
     line(ctx,[[x+260,y+87],[x+541,y+87]],c.color+'66',1);
     let row=y+109;for(const [j,type] of ['light','heavy','special'].entries()) {
-      const m=c.moves[type];ctx.fillStyle='#0c182a99';ctx.fillRect(x+258,row-11,288,45);text(ctx,['F / K','G / L','H / ;'][j],x+268,row+3,11,c.color);text(ctx,m.name,x+268,row+24,18,'#fff0d7');row+=51;
+      const m=c.moves[type];ctx.fillStyle='#0c182ac4';ctx.fillRect(x+258,row-11,288,45);text(ctx,['F / K','G / L','H / ;'][j],x+268,row+3,13,c.color);text(ctx,m.name,x+268,row+26,21,'#fff4df');row+=51;
     }
     for(let j=0;j<3;j++){text(ctx,['REACH','POWER','SPEED'][j],x+260,y+288+j*25,11,'#e2cdb4');for(let k=0;k<10;k++){ctx.fillStyle=k<c.stats[j]?c.color:'#ffffff14';ctx.fillRect(x+326+k*21,y+278+j*25,16,12);if(k<c.stats[j]){ctx.fillStyle='#ffffff55';ctx.fillRect(x+326+k*21,y+278+j*25,16,2);}}}
     buttons.push({x,y,w:564,h:373,action:id});
@@ -66,21 +66,22 @@ function portrait(ctx,x,y,id){
 export function hud(ctx,g) {
   for(let i=0;i<2;i++){
     const f=g.fighters[i],c=CHARACTERS[f.id],x=i?765:48,w=467;
-    polygon(ctx,[[x-10,27],[x+w+10,27],[x+w+10,119],[x+w-9,136],[x-10,136]],'#101d30ed','#b28d70',1);
+    polygon(ctx,[[x-10,27],[x+w+10,27],[x+w+10,128],[x+w-9,145],[x-10,145]],'#101d30ed','#b28d70',1);
     portrait(ctx,i?x+w-59:x+5,38,f.id);
     text(ctx,c.name,i?x+w-72:x+72,61,29,c.color,i?'right':'left','Georgia');text(ctx,i?(g.mode==='local'?'PLAYER 2':'CPU'):'PLAYER 1',i?x+5:x+w-5,51,10,'#ead7be',i?'left':'right');
-    const bx=i?x+5:x+72,bw=390,by=74,bh=25;
-    ctx.fillStyle='#081324';ctx.fillRect(bx-2,by-2,bw+4,bh+4);
-    ctx.fillStyle='#f7dddd';ctx.fillRect(i?bx+bw-f.ghost*bw/100:bx,by,f.ghost*bw/100,bh);
-    const grad=ctx.createLinearGradient(0,by,0,by+bh);grad.addColorStop(0,i?'#b1ffe3':'#ffe1a2');grad.addColorStop(.25,c.color);grad.addColorStop(1,c.dark);ctx.fillStyle=grad;ctx.fillRect(i?bx+bw-f.hp*bw/100:bx,by,f.hp*bw/100,bh);
+    const bx=i?x+5:x+72,bw=390,by=74,bh=33;
+    ctx.fillStyle='#030914';ctx.fillRect(bx-3,by-3,bw+6,bh+6);
+    ctx.fillStyle='#fff8ec';ctx.fillRect(i?bx+bw-f.ghost*bw/100:bx,by,f.ghost*bw/100,bh);
+    const grad=ctx.createLinearGradient(0,by,0,by+bh);grad.addColorStop(0,i?'#d3fff0':'#ffe9b5');grad.addColorStop(.25,c.color);grad.addColorStop(1,i?'#399f91':'#c3753e');ctx.fillStyle=grad;ctx.fillRect(i?bx+bw-f.hp*bw/100:bx,by,f.hp*bw/100,bh);
+    if(f.ghost>f.hp){const edge=i?bx+bw-f.hp*bw/100:bx+f.hp*bw/100;line(ctx,[[edge,by+2],[edge,by+bh-2]],'#ffffff',3);}
     line(ctx,[[bx,by],[bx+bw,by]],'#ffebbf',2);ctx.strokeStyle='#d9b68a';ctx.lineWidth=1;ctx.strokeRect(bx,by,bw,bh);
-    for(let j=1;j<10;j++)line(ctx,[[bx+j*39,by+2],[bx+j*39,by+bh-1]],'#17213460',1);
-    for(let j=0;j<2;j++){const px=i?x+w-13-j*25:x+13+j*25;polygon(ctx,[[px,109],[px+8,117],[px,125],[px-8,117]],g.wins[i]>j?c.color:'#172638',g.wins[i]>j?'#fff3cd':'#a18471',2);}
-    text(ctx,`${f.hp} / 100`,i?x+5:x+w-5,121,12,'#fff0d3',i?'left':'right');
+    for(let j=1;j<10;j++)line(ctx,[[bx+j*39,by+2],[bx+j*39,by+bh-1]],'#17213445',1);
+    for(let j=0;j<2;j++){const px=i?x+w-16-j*31:x+16+j*31,won=g.wins[i]>j;polygon(ctx,[[px,115],[px+11,126],[px,137],[px-11,126]],won?c.color:'#060f20',won?'#fff3cd':'#b2977c',2);if(won)line(ctx,[[px-5,125],[px-1,129],[px+5,121]],'#fff8da',2);}
+    text(ctx,`${f.hp} / 100`,i?x+5:x+w-5,134,15,'#fff0d3',i?'left':'right');
   }
-  ctx.save();ctx.translate(640,76);ctx.beginPath();ctx.arc(0,0,57,0,Math.PI*2);ctx.fillStyle='#132035f5';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#caa57c';ctx.stroke();ctx.beginPath();ctx.arc(0,0,50,-2.65,2.65);ctx.strokeStyle='#ffe3ae';ctx.lineWidth=1;ctx.stroke();ctx.restore();
-  text(ctx,String(Math.ceil(g.timer)).padStart(2,'0'),640,96,57,'#fff0cf','center','Georgia');
-  text(ctx,`ROUND ${g.round}`,640,155,15,'#ffdab0','center');text(ctx,'FIRST TO 2',640,176,10,'#c7b3a8','center');
+  ctx.save();ctx.translate(640,76);ctx.beginPath();ctx.arc(0,0,61,0,Math.PI*2);ctx.fillStyle='#0b172bf5';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#dfba8f';ctx.stroke();ctx.beginPath();ctx.arc(0,0,54,-2.65,2.65);ctx.strokeStyle='#ffe3ae';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+  text(ctx,String(Math.ceil(g.timer)).padStart(2,'0'),640,99,68,'#fff5dc','center','Georgia');
+  text(ctx,`ROUND ${g.round}`,640,163,17,'#ffdab0','center');text(ctx,'FIRST TO 2',640,184,12,'#d8c6b6','center');
   text(ctx,'ASHFALL DUEL',49,171,17,'#fce2bf','left','Georgia');tracked(ctx,'THE CINDER ALTAR',50,191,9,'#c4a89a',2);
   text(ctx,'ESC / P  PAUSE   •   M  MUTE',1230,693,10,'#bdada4','right');
   for(let i=0;i<2;i++){const f=g.fighters[i];if(f.attack){const x=i?1208:72;const name=CHARACTERS[f.id].moves[f.attack.type].name;line(ctx,[[i?982:72,644],[i?1208:298,644]],CHARACTERS[f.id].color+'99',2);text(ctx,name,x,672,21,CHARACTERS[f.id].color,i?'right':'left','Georgia');}}
@@ -100,8 +101,13 @@ export function overlays(ctx,g,paused,sound) {
     text(ctx,g.roundWinner===null?'DRAW — RUN IT BACK':`${CHARACTERS[g.fighters[g.roundWinner].id].name} TAKES THE ROUND`,640,330,19,'#e7be91','center');
   }
   if(g.phase==='matchEnd') {
+    // The finish glow sits behind the lettering, leaving its dark outline crisp.
+    ctx.save();ctx.translate(760,235);ctx.scale(1,.6);ctx.globalCompositeOperation='screen';
+    const glow=ctx.createRadialGradient(0,0,12,0,0,232);glow.addColorStop(0,'#fff2c7b0');glow.addColorStop(.32,'#ffc97580');glow.addColorStop(1,'#ff943900');ctx.fillStyle=glow;ctx.fillRect(-232,-232,464,464);
+    for(let i=0;i<16;i++){const a=i*Math.PI/8-.055,r=154+(i%3)*22;polygon(ctx,[[Math.cos(a-.035)*62,Math.sin(a-.035)*62],[Math.cos(a)*r,Math.sin(a)*r],[Math.cos(a+.035)*62,Math.sin(a+.035)*62]],i%2?'#ffe8b74d':'#ffc07930');}
+    line(ctx,[[-230,0],[-113,0]],'#ffe3a66b',2);line(ctx,[[113,0],[230,0]],'#ffe3a66b',2);ctx.restore();
     ctx.save();ctx.translate(760,274);ctx.rotate(-.055);
-    polygon(ctx,[[-170,-95],[198,-95],[165,7],[-205,7]],'#101d30d9');
+    polygon(ctx,[[-170,-95],[198,-95],[165,7],[-205,7]],'#101d30bc');
     ctx.font='italic 900 132px Georgia';ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='#111c2f';ctx.lineWidth=12;ctx.strokeText('K.O.',0,-5);ctx.fillStyle='#ffe3a1';ctx.fillText('K.O.',0,-5);ctx.restore();
     ctx.fillStyle='#101d30d9';ctx.fillRect(585,299,350,66);
     text(ctx,`${CHARACTERS[g.fighters[g.winner].id].name} WINS`,760,329,31,'#fff1d1','center','Georgia');
