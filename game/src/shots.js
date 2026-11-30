@@ -10,7 +10,7 @@ export function stageShot(name) {
   if(name==='clash'){
     s.hp=74;s.ghost=87;s.stun=.4;s.vx=200;b.x=435;s.x=750;g.shake=5;
     startAttack(b,'heavy');b.attack.time=CHARACTERS.bramm.moves.heavy.startup+.04;b.attack.landed=[0];g.hitstop=.09;
-    g.effects=[{x:775,y:422,life:.35,maxLife:.4,damage:13,blocked:false,rays:Array.from({length:17},()=>({angle:g.rng()*Math.PI*2,length:30+g.rng()*85}))}];
+    g.effects=[{x:805,y:382,life:.35,maxLife:.4,damage:13,blocked:false,rays:Array.from({length:17},()=>({angle:g.rng()*Math.PI*2,length:30+g.rng()*85}))}];
   }
   if(name==='rush'){
     b.x=494;s.x=824;b.hp=63;b.ghost=63;s.hp=58;s.ghost=58;g.timer=31;b.guard=true;b.guardFlash=.2;

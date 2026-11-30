@@ -102,7 +102,7 @@ export function overlays(ctx,g,paused,sound) {
   if(g.phase==='matchEnd') {
     ctx.save();ctx.translate(760,274);ctx.rotate(-.055);
     polygon(ctx,[[-170,-95],[198,-95],[165,7],[-205,7]],'#101d30d9');
-    ctx.font='italic 900 113px Georgia';ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='#111c2f';ctx.lineWidth=10;ctx.strokeText('K.O.',0,-5);ctx.fillStyle='#ffe3a1';ctx.fillText('K.O.',0,-5);ctx.restore();
+    ctx.font='italic 900 132px Georgia';ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='#111c2f';ctx.lineWidth=12;ctx.strokeText('K.O.',0,-5);ctx.fillStyle='#ffe3a1';ctx.fillText('K.O.',0,-5);ctx.restore();
     ctx.fillStyle='#101d30d9';ctx.fillRect(585,299,350,66);
     text(ctx,`${CHARACTERS[g.fighters[g.winner].id].name} WINS`,760,329,31,'#fff1d1','center','Georgia');
     text(ctx,'THE ASH HAS CHOSEN',760,353,11,'#e9b27e','center');
